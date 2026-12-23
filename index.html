@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منصة عطاء حائل التطوعية - نربط المتطوعين بالفرص، ونوفر شهادات معتمدة، وحسابات خاصة للجمعيات مثل جمعية دليل للعمل الحر.">
+    <title>عطاء حائل | منصة العمل التطوعي</title>
+    
+    <!-- استدعاء الخطوط -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- استدعاء مكتبة AOS للحركات عند التمرير -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. المتغيرات العامة (Global Variables)
+           ========================================================================== */
+        :root {
+            /* الألوان الأساسية المستوحاة من الشعار */
+            --primary-dark: #1e352b;
+            --primary-green: #2d4a3e;
+            --primary-light: #3d6354;
+            --secondary-green: #4a7c59;
+            --accent-gold: #c49a5a;
+            --accent-gold-light: #e0b87a;
+            
+            /* ألوان الخلفية والنصوص */
+            --bg-main: #fcfcfb;
+            --bg-secondary: #f4f6f4;
+            --bg-white: #ffffff;
+            --text-main: #2c2c2c;
+            --text-muted: #6b7280;
+            --text-light: #ffffff;
+            --border-color: #e5e7eb;
+            
+            /* الظلال والحدود */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            
+            /* الخطوط */
+            --font-heading: 'Tajawal', sans-serif;
+            --font-body: 'Cairo', sans-serif;
+            
+            /* الانتقالات */
+            --transition-fast: 0.2s ease-in-out;
+            --transition-normal: 0.3s ease-in-out;
+            --transition-slow: 0.5s ease-in-out;
+        }
+
+        /* ==========================================================================
+           2. إعادة التعيين (Reset & Base Styles)
+           ========================================================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--primary-dark);
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button, input, textarea {
+            font-family: inherit;
+            font-size: inherit;
+            outline: none;
+            border: none;
+        }
+
+        /* ==========================================================================
+           3. الأزرار (Buttons)
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            box-shadow: 0 4px 14px rgba(45, 74, 62, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(45, 74, 62, 0.6);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            transform: translateY(-3px);
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: var(--text-light);
+            box-shadow: 0 4px 14px rgba(196, 154, 90, 0.4);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--accent-gold-light);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-white {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+
+        .btn-outline-white:hover {
+            background-color: var(--text-light);
+            color: var(--primary-dark);
+        }
+
+        /* ==========================================================================
+           4. الحاويات والشبكات (Containers & Grid)
+           ========================================================================== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-gold);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+
+        /* ==========================================================================
+           5. شريط التنقل (Navbar)
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition-normal);
+            border-bottom: 1px solid transparent;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-md);
+            border-bottom-color: var(--border-color);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            padding: 0 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-gold);
+            border-radius: 50%;
+            bottom: 5px;
+            right: 5px;
+            border: 2px solid var(--primary-green);
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .logo-subtext {
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-green);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: var(--transition-normal);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+            background: none;
+        }
+
+        /* ==========================================================================
+           6. القسم الرئيسي (Hero Section)
+           ========================================================================== */
+        .hero {
+            padding-top: 120px;
+            padding-bottom: 80px;
+            background: linear-gradient(135deg, #f9fbf9 0%, #eef5f0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(74, 124, 89, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(196, 154, 90, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(74, 124, 89, 0.15);
+            color: var(--secondary-green);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(74, 124, 89, 0.3);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-title span {
+            color: var(--secondary-green);
+            position: relative;
+        }
+
+        .hero-title span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            right: 0;
+            width: 100%;
+            height: 10px;
+            background-color: rgba(196, 154, 90, 0.3);
+            z-index: -1;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number span {
+            color: var(--accent-gold);
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            border: 8px solid var(--bg-white);
+            transform: rotate(2deg);
+            transition: var(--transition-normal);
+        }
+
+        .hero-image-wrapper:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            aspect-ratio: 4/5;
+        }
+
+        .floating-card {
+            position: absolute;
+            background-color: var(--bg-white);
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 2;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-card.card-1 {
+            top: 10%;
+            right: -20px;
+            animation-delay: 0s;
+        }
+
+        .floating-card.card-2 {
+            bottom: 15%;
+            left: -20px;
+            animation-delay: 2s;
+        }
+
+        .floating-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(74, 124, 89, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-green);
+            font-size: 1.2rem;
+        }
+
+        .floating-text h4 {
+            font-size: 1rem;
+            margin: 0;
+            color: var(--primary-dark);
+        }
+
+        .floating-text p {
+            font-size: 0.8rem;
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ==========================================================================
+           7. قسم الرعاة والشركاء (Partners)
+           ========================================================================== */
+        .partners {
+            background-color: var(--bg-white);
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .partners-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            opacity: 0.6;
+        }
+
+        .partner-logo {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .partner-logo i {
+            font-size: 1.8rem;
+        }
+
+        /* ==========================================================================
+           8. قسم المميزات (Features)
+           ========================================================================== */
+        .features {
+            background-color: var(--bg-secondary);
+            position: relative;
+        }
+
+        .feature-card {
+            background-color: var(--bg-white);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, rgba(74, 124, 89, 0.05) 0%, rgba(196, 154, 90, 0.05) 100%);
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary-green);
+        }
+
+        .feature-card:hover::before {
+            height: 100%;
+        }
+
+        .feature-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(45, 74, 62, 0.08);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            transition: var(--transition-normal);
+        }
+
+        .feature-card:hover .feature-icon-wrapper {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            transform: rotateY(180deg);
+        }
+
+        .feature-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .feature-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        /* ==========================================================================
+           9. قسم آلية العمل (How it Works)
+           ========================================================================== */
+        .how-it-works {
+            background-color: var(--bg-white);
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            margin-top: 3rem;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: 10%;
+            left: 10%;
+            height: 2px;
+            background-color: var(--border-color);
+            z-index: 0;
+        }
+
+        .step-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 1rem;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background-color: var(--bg-white);
+            border: 3px solid var(--secondary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            transition: var(--transition-normal);
+        }
+
+        .step-item:hover .step-number {
+            background-color: var(--secondary-green);
+            color: var(--text-light);
+            box-shadow: 0 0 0 10px rgba(74, 124, 89, 0.1);
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           10. قسم بوابة الجمعيات (Association Dashboard)
+           ========================================================================== */
+        .association-section {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .association-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M10 10L90 90M90 10L10 90" stroke="rgba(255,255,255,0.05)" stroke-width="2"/></svg>');
+            opacity: 0.3;
+        }
+
+        .assoc-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .assoc-content {
+            flex: 1;
+        }
+
+        .assoc-content h2 {
+            color: var(--accent-gold);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .assoc-content p {
+            color: #d1d5db;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .assoc-list {
+            margin-bottom: 2.5rem;
+        }
+
+        .assoc-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            color: #e5e7eb;
+        }
+
+        .assoc-list li i {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .dashboard-preview {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dash-header h3 {
+            color: var(--text-light);
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .dash-header span {
+            background-color: var(--secondary-green);
+            color: var(--text-light);
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+
+        .dash-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .dash-stat-box {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dash-stat-box h4 {
+            color: var(--accent-gold);
+            font-size: 2rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .dash-stat-box p {
+            color: #9ca3af;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .dash-activity {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 1rem;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 35px;
+            height: 35px;
+            background-color: rgba(74, 124, 89, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-green);
+            font-size: 0.9rem;
+        }
+
+        .activity-info h5 {
+            color: var(--text-light);
+            margin: 0 0 0.2rem 0;
+            font-size: 0.9rem;
+        }
+
+        .activity-info span {
+            color: #9ca3af;
+            font-size: 0.75rem;
+        }
+
+        /* ==========================================================================
+           11. قسم الشهادات (Certificates)
+           ========================================================================== */
+        .certificates {
+            background-color: var(--bg-secondary);
+        }
+
+        .cert-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-direction: row-reverse;
+        }
+
+        .cert-content {
+            flex: 1;
+        }
+
+        .cert-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .cert-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cert-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: var(--bg-white);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            border-right: 4px solid var(--accent-gold);
+        }
+
+        .cert-feature i {
+            color: var(--secondary-green);
+            font-size: 1.5rem;
+        }
+
+        .cert-feature span {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .cert-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .certificate-mockup {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow-xl);
+            border: 10px solid var(--accent-gold-light);
+            text-align: center;
+            position: relative;
+            transform: rotate(-3deg);
+            max-width: 450px;
+            transition: var(--transition-normal);
+        }
+
+        .certificate-mockup:hover {
+            transform: rotate(0deg);
+        }
+
+        .certificate-mockup::before {
+            content: 'شهادة شكر وتقدير';
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .certificate-mockup::after {
+            content: 'تُمنح هذه الشهادة لـ [اسم المتطوع] تقديراً لجهوده التطوعية في منصة عطاء حائل';
+            font-size: 1rem;
+            color: var(--text-muted);
+            display: block;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .cert-seal {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 2rem;
+            border: 4px dashed var(--accent-gold);
+        }
+
+        /* ==========================================================================
+           12. الأسئلة الشائعة (FAQ)
+           ========================================================================== */
+        .faq-section {
+            background-color: var(--bg-white);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--bg-secondary);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: right;
+            padding: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-fast);
+        }
+
+        .faq-question:hover {
+            color: var(--secondary-green);
+        }
+
+        .faq-question i {
+            transition: transform var(--transition-normal);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-normal);
+            background-color: var(--bg-white);
+        }
+
+        .faq-answer p {
+            padding: 1.5rem;
+            margin: 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* ==========================================================================
+           13. تذييل الصفحة (Footer)
+           ========================================================================== */
+        .footer {
+            background-color: #15241d;
+            color: #9ca3af;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about .logo-text {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .footer-about p {
+            color: #9ca3af;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            max-width: 300px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            transition: var(--transition-fast);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-green);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            transition: var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-right: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        /* ==========================================================================
+           14. زر العودة للأعلى (Scroll to Top)
+           ========================================================================== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-normal);
+            z-index: 999;
+            box-shadow: var(--shadow-md);
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background-color: var(--secondary-green);
+            transform: translateY(-5px);
+        }
+
+        /* ==========================================================================
+           15. التجاوب مع الشاشات (Responsive Media Queries)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 2.8rem; }
+            .hero-container { gap: 2rem; }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps-container::before { display: none; }
+            .steps-container { flex-wrap: wrap; gap: 2rem; }
+            .step-item { flex: 0 0 45%; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-actions .btn { display: none; }
+            .mobile-toggle { display: block; }
+            
+            .hero-container { flex-direction: column; text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .hero-stats { justify-content: center; flex-wrap: wrap; gap: 1.5rem; }
+            .hero-image-wrapper { max-width: 400px; margin: 0 auto; }
+            .floating-card { display: none; }
+            
+            .grid-3 { grid-template-columns: 1fr; }
+            .assoc-container { flex-direction: column; }
+            .cert-container { flex-direction: column; }
+            
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .social-links { justify-content: center; }
+            .footer-about p { margin-left: auto; margin-right: auto; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            
+            .section-title { font-size: 2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title { font-size: 2.2rem; }
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .btn { width: 100%; }
+            .stat-number { font-size: 2rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .step-item { flex: 0 0 100%; }
+            .dash-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         شريط التنقل (Navbar)
+         ====================================================================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fas fa-hands-holding-heart"></i>
+                </div>
+                <div>
+                    <h1 class="logo-text">عطاء حائل</h1>
+                    <span class="logo-subtext">منصة تطوعية</span>
+                </div>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#how-it-works">كيف تعمل</a></li>
+                <li><a href="#associations">للجمعيات</a></li>
+                <li><a href="#certificates">الشهادات</a></li>
+                <li><a href="#faq">الأسئلة الشائعة</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="#" class="btn btn-secondary">تسجيل الدخول</a>
+                <a href="#" class="btn btn-primary">انضم الآن</a>
+            </div>
+            
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ======================================================================
+         القسم الرئيسي (Hero Section)
+         ====================================================================== -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content" data-aos="fade-left" data-aos-duration="1000">
+                <span class="hero-badge"><i class="fas fa-star"></i> المنصة التطوعية الأولى في حائل</span>
+                <h1 class="hero-title">ساهم في بناء <span>مجتمعك</span> مع عطاء حائل</h1>
+                <p class="hero-description">
+                    نربط المتطوعين الطموحين بالفرص التطوعية الهادفة في مدينة حائل. انضم إلينا اليوم، واكسب الخبرة، واحصل على شهادات معتمدة باسمك بعد إتمام كل دورة أو فرصة تطوعية.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary"><i class="fas fa-user-plus"></i> انضم كمتطوع</a>
+                    <a href="#" class="btn btn-secondary"><i class="fas fa-building"></i> سجل جمعيتك</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">+<span id="counter1">1500</span></span>
+                        <span class="stat-label">متطوع مسجل</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">+<span id="counter2">120</span></span>
+                        <span class="stat-label">فرصة تطوعية</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">+<span id="counter3">25</span></span>
+                        <span class="stat-label">جمعية شريكة</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image" data-aos="fade-right" data-aos-duration="1000">
+                <div class="hero-image-wrapper">
+                    <!-- صورة تعبيرية مستوحاة من الصورة التي أرفقتها -->
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="متطوعة تعمل على لابتوب في حائل">
+                </div>
+                
+                <!-- بطاقات عائمة -->
+                <div class="floating-card card-1">
+                    <div class="floating-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="floating-text">
+                        <h4>شهادة معتمدة</h4>
+                        <p>بعد كل فرصة تطوعية</p>
+                    </div>
+                </div>
+                
+                <div class="floating-card card-2">
+                    <div class="floating-icon"><i class="fas fa-clock"></i></div>
+                    <div class="floating-text">
+                        <h4>ساعات موثقة</h4>
+                        <p>تسجيل تلقائي للحضور</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         قسم الشركاء (Partners)
+         ====================================================================== -->
+    <section class="partners">
+        <div class="container partners-container" data-aos="fade-up">
+            <div class="partner-logo"><i class="fas fa-handshake"></i> جمعية دليل للعمل الحر</div>
+            <div class="partner-logo"><i class="fas fa-leaf"></i> أمانة منطقة حائل</div>
+            <div class="partner-logo"><i class="fas fa-university"></i> جامعة حائل</div>
+            <div class="partner-logo"><i class="fas fa-heart"></i> جمعية إنسان</div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         قسم المميزات (Features)
+         ====================================================================== -->
+    <section class="features section-padding" id="features">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">لماذا منصة عطاء حائل؟</h2>
+                <p class="section-subtitle">نوفر بيئة تطوعية متكاملة تربط المتطوع بالجمعية بأسهل الطرق وأكثرها احترافية.</p>
+            </div>
+            
+            <div class="grid-3">
+                <!-- الميزة 1: الشهادات -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="feature-title">شهادات معتمدة باسمك</h3>
+                    <p class="feature-desc">عند انتهائك من أي دورة أو فرصة تطوعية، تحصل على شهادة إلكترونية موثقة تحمل اسمك وساعاتك التطوعية، جاهزة للتحميل والمشاركة.</p>
+                </div>
+                
+                <!-- الميزة 2: إدارة الجمعيات -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="feature-title">حساب خاص للجمعيات</h3>
+                    <p class="feature-desc">جمعية "دليل للعمل الحر" وباقي الجمعيات يمكنها إدارة فرصها، طلبات المتطوعين، وتسجيل الحضور بكل سهولة من لوحة تحكم مخصصة.</p>
+                </div>
+                
+                <!-- الميزة 3: الإحصائيات -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3 class="feature-title">لوحة إحصائيات دقيقة</h3>
+                    <p class="feature-desc">متابعة الساعات التطوعية، عدد المتطوعين، والفرص النشطة من خلال لوحة تحكم متطورة تعرض البيانات حسب صلاحيات كل مستخدم.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         قسم آلية العمل (How it Works)
+         ====================================================================== -->
+    <section class="how-it-works section-padding" id="how-it-works">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">كيف تبدأ رحلتك التطوعية؟</h2>
+                <p class="section-subtitle">ثلاث خطوات بسيطة تفصلك عن أول تجربة تطوعية لك في حائل.</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">أنشئ حسابك</h3>
+                    <p class="step-desc">سجل كمتطوع جديد أو كجمعية، وأكمل بياناتك الشخصية أو بيانات الجمعية.</p>
+                </div>
+                
+                <div class="step-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">اختر الفرصة</h3>
+                    <p class="step-desc">تصفح الفرص التطوعية المتاحة، وقدم طلبك للفرصة التي تناسب مهاراتك واهتماماتك.</p>
+                </div>
+                
+                <div class="step-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">شارك واحصل على شهادتك</h3>
+                    <p class="step-desc">احضر الفرصة التطوعية، ووثق ساعاتك، واحصل على شهادة معتمدة باسمك فور الانتهاء.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         قسم بوابة الجمعيات (Association Dashboard)
+         ====================================================================== -->
+    <section class="association-section section-padding" id="associations">
+        <div class="container assoc-container">
+            <div class="assoc-content" data-aos="fade-left" data-aos-duration="1000">
+                <h2>بوابة الجمعيات والمنظمات</h2>
+                <p>نوفر لجمعية "دليل للعمل الحر" وباقي الجمعيات حساباً خاصاً داخل المنصة يتيح لها إدارة كافة شؤونها التطوعية بكفاءة عالية.</p>
+                
+                <ul class="assoc-list">
+                    <li><i class="fas fa-check-circle"></i> إدارة الفرص التابعة لها ونشرها للمتطوعين.</li>
+                    <li><i class="fas fa-check-circle"></i> مراجعة طلبات المتطوعين وقبولها أو رفضها.</li>
+                    <li><i class="fas fa-check-circle"></i> تسجيل حضور المتطوعين والساعات التطوعية إلكترونياً.</li>
+                    <li><i class="fas fa-check-circle"></i> متابعة الإحصائيات والتقارير حسب صلاحيات كل مستخدم.</li>
+                    <li><i class="fas fa-check-circle"></i> إصدار الشهادات المعتمدة للمتطوعين بنقرة واحدة.</li>
+                </ul>
+                
+                <a href="#" class="btn btn-gold">اطلب حساب جمعيتك الآن</a>
+            </div>
+            
+            <div class="dashboard-preview" data-aos="fade-right" data-aos-duration="1000">
+                <div class="dash-header">
+                    <h3>لوحة تحكم الجمعية</h3>
+                    <span>نشط</span>
+                </div>
+                
+                <div class="dash-stats">
+                    <div class="dash-stat-box">
+                        <h4>12</h4>
+                        <p>فرصة نشطة</p>
+                    </div>
+                    <div class="dash-stat-box">
+                        <h4>45</h4>
+                        <p>طلب قيد المراجعة</p>
+                    </div>
+                    <div class="dash-stat-box">
+                        <h4>1,250</h4>
+                        <p>ساعة مسجلة</p>
+                    </div>
+                    <div class="dash-stat-box">
+                        <h4>320</h4>
+                        <p>متطوع نشط</p>
+                    </div>
+                </div>
+                
+                <div class="dash-activity">
+                    <div class="activity-item">
+                        <div class="activity-icon"><i class="fas fa-user-check"></i></div>
+                        <div class="activity-info">
+                            <h5>تم قبول طلب المتطوع "محمد أحمد"</h5>
+                            <span>منذ 5 دقائق</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon"><i class="fas fa-clock"></i></div>
+                        <div class="activity-info">
+                            <h5>تسجيل 5 ساعات للمتطوعة "سارة علي"</h5>
+                            <span>منذ ساعة</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon"><i class="fas fa-certificate"></i></div>
+                        <div class="activity-info">
+                            <h5>إصدار شهادة للفرصة التطوعية "تنظيم فعالية"</h5>
+                            <span>منذ 3 ساعات</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         قسم الشهادات (Certificates)
+         ====================================================================== -->
+    <section class="certificates section-padding" id="certificates">
+        <div class="container cert-container">
+            <div class="cert-content" data-aos="fade-right" data-aos-duration="1000">
+                <h2>شهادات معتمدة باسمك</h2>
+                <p>في منصة عطاء حائل، جهدك التطوعي لا يذهب هباءً. بعد انتهاء كل دورة أو فرصة تطوعية، تحصل على شهادة إلكترونية موثقة تحمل اسمك، يمكنك إضافتها لسيرتك الذاتية أو مشاركتها على منصات التواصل.</p>
+                
+                <div class="cert-features">
+                    <div class="cert-feature">
+                        <i class="fas fa-user-tag"></i>
+                        <span>شهادة مخصصة باسم المتطوع</span>
+                    </div>
+                    <div class="cert-feature">
+                        <i class="fas fa-clock"></i>
+                        <span>توثيق الساعات التطوعية بدقة</span>
+                    </div>
+                    <div class="cert-feature">
+                        <i class="fas fa-qrcode"></i>
+                        <span>رمز QR للتحقق من صحة الشهادة</span>
+                    </div>
+                    <div class="cert-feature">
+                        <i class="fas fa-download"></i>
+                        <span>إمكانية التحميل بصيغة PDF</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cert-image" data-aos="zoom-in" data-aos-duration="1000">
+                <div class="certificate-mockup">
+                    <div class="cert-seal">
+                        <i class="fas fa-award"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         قسم الأسئلة الشائعة (FAQ)
+         ====================================================================== -->
+    <section class="faq-section section-padding" id="faq">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">الأسئلة الشائعة</h2>
+                <p class="section-subtitle">كل ما تريد معرفته عن منصة عطاء حائل.</p>
+            </div>
+            
+            <div class="faq-container" data-aos="fade-up" data-aos-delay="100">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        كيف يمكنني الحصول على شهادة تطوعية؟
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>بعد تسجيلك في أي فرصة تطوعية وإتمامها بنجاح، يقوم مسؤول الجمعية بتأكيد حضورك وتسجيل ساعاتك. بعد ذلك، يتم إصدار الشهادة تلقائياً في حسابك ويمكنك تحميلها بصيغة PDF.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        هل يمكن لجمعيتي الحصول على حساب خاص؟
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>نعم، نوفر لجمعية "دليل للعمل الحر" وجميع الجمعيات المعتمدة حساباً خاصاً يتيح لها إدارة الفرص، الطلبات، الحضور، والإحصائيات. يمكنك طلب الحساب من خلال الضغط على زر "سجل جمعيتك".</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        ما هي صلاحيات مستخدمي الجمعية؟
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>يتم تحديد الصلاحيات حسب دور كل مستخدم داخل الجمعية. يمكن لمدير الجمعية منح صلاحيات لإضافة فرص، مراجعة طلبات، تسجيل حضور، أو الاطلاع على الإحصائيات فقط.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        هل التسجيل في المنصة مجاني؟
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>نعم، التسجيل في منصة عطاء حائل مجاني تماماً للمتطوعين والجمعيات. هدفنا هو تسهيل العمل التطوعي وخدمة مجتمع حائل.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         تذييل الصفحة (Footer)
+         ====================================================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h2 class="logo-text">عطاء حائل</h2>
+                    <p>منصة تطوعية تهدف إلى ربط المتطوعين بالفرص التطوعية في مدينة حائل، وتعزيز ثقافة العمل التطوعي، وتوثيق الجهود المبذولة بشهادات معتمدة.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#how-it-works">كيف تعمل</a></li>
+                        <li><a href="#associations">للجمعيات</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">الدعم</h3>
+                    <ul class="footer-links">
+                        <li><a href="#faq">الأسئلة الشائعة</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">تواصل معنا</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> حائل، المملكة العربية السعودية</li>
+                        <li><i class="fas fa-envelope"></i> info@ataa-hail.sa</li>
+                        <li><i class="fas fa-phone"></i> 920000000</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 منصة عطاء حائل. جميع الحقوق محفوظة.</p>
+                <p>صُنع بحب لخدمة مجتمع حائل <i class="fas fa-heart" style="color: #e74c3c;"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ======================================================================
+         السكريبتات (JavaScript)
+         ====================================================================== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // تهيئة مكتبة AOS للحركات
+        AOS.init({
+            once: true,
+            offset: 50,
+        });
+
+        // 1. تغيير خلفية شريط التنقل عند التمرير
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 2. زر العودة للأعلى
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 3. عداد الإحصائيات (Counter Animation)
+        const counters = document.querySelectorAll('.stat-number span');
+        const speed = 200;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target') || +counter.innerText;
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // تشغيل العداد عند ظهور القسم
+        const heroSection = document.querySelector('.hero');
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                animateCounters();
+                observer.disconnect();
+            }
+        }, { threshold: 0.5 });
+        
+        observer.observe(heroSection);
+
+        // 4. تفاعل الأسئلة الشائعة (FAQ Accordion)
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // إغلاق الباقي
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                    }
+                });
+                
+                // تبديل الحالة
+                item.classList.toggle('active');
+                const answer = item.querySelector('.faq-answer');
+                if (item.classList.contains('active')) {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                } else {
+                    answer.style.maxHeight = null;
+                }
+            });
+        });
+
+        // 5. قائمة الجوال (Mobile Menu Toggle)
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileToggle.addEventListener('click', () => {
+            // هنا يمكن إضافة كود فتح القائمة الجانبية
+            // للتبسيط، سنقوم بإظهار/إخفاء الروابط
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.right = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '1rem';
+                navLinks.style.boxShadow = '0 5px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // 6. تمرير سلس للروابط الداخلية
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 7. تأثير كتابة (Typing Effect) للعنوان الرئيسي (اختياري)
+        const heroTitle = document.querySelector('.hero-title');
+        // يمكن إضافة تأثير كتابة هنا إذا رغبت
+        // تم تعطيله للحفاظ على ثبات التصميم
+        
+        // 8. رسائل تنبيه عند الضغط على أزرار التسجيل
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // إذا كان الرابط وهمي (لم يتم إعداده)
+                if (e.target.getAttribute('href') === '#') {
+                    // يمكن إضافة منطق هنا
+                }
+            });
+        });
+    </script>
+</body>
+</html>
